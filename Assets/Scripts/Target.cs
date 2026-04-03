@@ -13,6 +13,7 @@ public class Target : MonoBehaviour, IPointerClickHandler
     private float xRange = 4;
     private float ySpawnPos = -6;
     private Rigidbody rb;
+    private GameManager gm;
 
     public int point;
     public ParticleSystem explosionParticle;
@@ -20,7 +21,7 @@ public class Target : MonoBehaviour, IPointerClickHandler
     
     void Start()
     {
-        
+        gm = FindAnyObjectByType<GameManager>();
         rb = GetComponent<Rigidbody>();
         rb.AddForce(RandomForce(), ForceMode.Impulse);
         rb.AddTorque(RandomTorque(), RandomTorque(), RandomTorque());
@@ -48,7 +49,7 @@ public class Target : MonoBehaviour, IPointerClickHandler
         //var go = GameObject.Find("GameManager");
         //var gm = go.GetComponent<GameManager>();
 
-        var gm = FindAnyObjectByType<GameManager>();
+        
         gm.UpdateScore(point);
         Debug.Log("Clicked");
         Destroy(this.gameObject);
@@ -60,11 +61,12 @@ public class Target : MonoBehaviour, IPointerClickHandler
     {
         if (other.CompareTag("Sensor"))
         {
-           
-            var gm = FindAnyObjectByType<GameManager>();
+            if (this.gameObject.CompareTag("Bad")) 
+            {
+                return;
+            }
             gm.UpdateScore(-point);
             Destroy(gameObject);
-            
         }
     }
 }
