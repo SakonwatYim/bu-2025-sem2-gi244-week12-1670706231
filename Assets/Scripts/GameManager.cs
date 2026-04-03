@@ -43,6 +43,7 @@ public class GameManager : MonoBehaviour
         //score += score_;
         this.score += score;
         scoreText.text = "Score: " + this.score;
+
     }
 
     void StartGame()
